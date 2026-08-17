@@ -127,7 +127,7 @@ export async function POST(request: Request) {
           continue
         }
         if (!graded) continue
-        totalScore += graded.score
+        totalScore += graded.score ?? 0
         maxScore += graded.questionPoints || graded.points || 10
 
         const { score, skipped, questionPoints, ...answerData } = graded
